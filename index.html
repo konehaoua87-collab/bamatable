@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BamaTable - Réservez vos restaurants à Bamako</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- En-tête / Navigation -->
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-utensils"></i> Bama<span>Table</span>
+        </div>
+        <nav>
+            <a href="#accueil">Accueil</a>
+            <a href="#restaurants">Restaurants (25)</a>
+            <a href="#reservation">Réservation</a>
+            <a href="#espace-client">Mon Statut / Notif</a>
+            <a href="#admin-space" class="admin-link"><i class="fa-solid fa-lock"></i> Espace Admin</a>
+        </nav>
+    </header>
+
+    <!-- Section Accueil & Recherche -->
+    <section id="accueil" class="hero">
+        <div class="hero-content">
+            <h1>Trouvez et réservez votre table à Bamako</h1>
+            <p>Découvrez nos 25 restaurants partenaires, consultez leurs menus et gérez vos réservations.</p>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Rechercher un restaurant (ex: Nice Cream, Burger Co...)...">
+                <button type="submit"><i class="fa-solid fa-search"></i> Rechercher</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Espace Client / Notification -->
+    <section id="espace-client" class="client-notif-section">
+        <div class="container">
+            <h2><i class="fa-solid fa-bell"></i> Suivi de votre Réservation & Notifications</h2>
+            <div class="notif-box success">
+                <strong>Statut de votre dernière réservation :</strong> 
+                <span class="badge-status accepted">Acceptée par le restaurant</span>
+                <p><strong>État de la commande (Plats à l'avance) :</strong> <span class="badge-order ready">Prêt / En cours de service</span></p>
+                <p class="notif-message">🎉 Votre table est réservée ! Le restaurant a validé votre commande de plats. Bon appétit chez <strong id="notifRestoName">Nice Cream</strong> !</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Liste des Restaurants -->
+    <section id="restaurants" class="container">
+        <h2>Nos 25 Restaurants Partenaires à Bamako</h2>
+        <div class="restaurant-grid">
+            
+            <div class="restaurant-card">
+                <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=500&q=80" alt="Nice Cream">
+                <div class="card-body">
+                    <h3>Nice Cream</h3>
+                    <p class="quartier"><i class="fa-solid fa-location-dot"></i> ACI 2000</p>
+                    <p class="description">Glaces artisanales, gaufres et crêpes gourmandes.</p>
+                    <a href="#reservation" class="btn-primary" onclick="choisirRestaurant('Nice Cream')">Voir le menu & Réserver</a>
+                </div>
+            </div>
+
+            <div class="restaurant-card">
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=80" alt="Burger Co">
+                <div class="card-body">
+                    <h3>Burger Co</h3>
+                    <p class="quartier"><i class="fa-solid fa-location-dot"></i> Badalabougou</p>
+                    <p class="description">Burgers juteux faits maison et frites croustillantes.</p>
+                    <a href="#reservation" class="btn-primary" onclick="choisirRestaurant('Burger Co')">Voir le menu & Réserver</a>
+                </div>
+            </div>
+
+            <div class="restaurant-card">
+                <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=500&q=80" alt="Brooklyn">
+                <div class="card-body">
+                    <h3>Brooklyn</h3>
+                    <p class="quartier"><i class="fa-solid fa-location-dot"></i> Hippodrôme</p>
+                    <p class="description">Ambiance branchée, fast-food américain et cocktails.</p>
+                    <a href="#reservation" class="btn-primary" onclick="choisirRestaurant('Brooklyn')">Voir le menu & Réserver</a>
+                </div>
+            </div>
+
+            <div class="restaurant-card">
+                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=500&q=80" alt="Garbadrome">
+                <div class="card-body">
+                    <h3>Garbadrome</h3>
+                    <p class="quartier"><i class="fa-solid fa-location-dot"></i> Quartier Mali</p>
+                    <p class="description">Le meilleur attiéké poisson fumé et frit de la capitale.</p>
+                    <a href="#reservation" class="btn-primary" onclick="choisirRestaurant('Garbadrome')">Voir le menu & Réserver</a>
+                </div>
+            </div>
+
+            <div class="restaurant-card">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=500&q=80" alt="Darnas">
+                <div class="card-body">
+                    <h3>Darnas</h3>
+                    <p class="quartier"><i class="fa-solid fa-location-dot"></i> Hamdallaye ACI</p>
+                    <p class="description">Cuisine marocaine authentique, tajines et thés à la menthe.</p>
+                    <a href="#reservation" class="btn-primary" onclick="choisirRestaurant('Darnas')">Voir le menu & Réserver</a>
+                </div>
+            </div>
+
+            <div class="restaurant-card">
+                <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=500&q=80" alt="Grills">
+                <div class="card-body">
+                    <h3>Grills</h3>
+                    <p class="quartier"><i class="fa-solid fa-location-dot"></i> Salamatou</p>
+                    <p class="description">Grillades de viandes tendres et brochettes assaisonnées.</p>
+                    <a href="#reservation" class="btn-primary" onclick="choisirRestaurant('Grills')">Voir le menu & Réserver</a>
+                </div>
+            </div>
+
+            <div class="restaurant-card">
+                <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=500&q=80" alt="Teatime">
+                <div class="card-body">
+                    <h3>Teatime</h3>
+                    <p class="quartier"><i class="fa-solid fa-location-dot"></i> Baco Djicoroni</p>
+                    <p class="description">Salon de thé chaleureux, pâtisseries fines et cafés.</p>
+                    <a href="#reservation" class="btn-primary" onclick="choisirRestaurant('Teatime')">Voir le menu & Réserver</a>
+                </div>
+            </div>
+
+            <div class="restaurant-card">
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=500&q=80" alt="Mami Delice">
+                <div class="card-body">
+                    <h3>Mami Delice</h3>
+                    <p class="quartier"><i class="fa-solid fa-location-dot"></i> Kalaban Coro</p>
+                    <p class="description">Plats faits maison, sauces locales et douceurs sucrées.</p>
+                    <a href="#reservation" class="btn-primary" onclick="choisirRestaurant('Mami Delice')">Voir le menu & Réserver</a>
+                </div>
+            </div>
+
+            <div class="restaurant-card">
+                <img src="https://images.unsplash.com/photo-1537047902294-62a40c20a6ae?auto=format&fit=crop&w=500&q=80" alt="Veranda">
+                <div class="card-body">
+                    <h3>Veranda</h3>
+                    <p class="quartier"><i class="fa-solid fa-location-dot"></i> Point G</p>
+                    <p class="description">Vue panoramique sur Bamako, cuisine internationale et calme.</p>
+                    <a href="#reservation" class="btn-primary" onclick="choisirRestaurant('Veranda')">Voir le menu & Réserver</a>
+                </div>
+            </div>
+
+            <div class="restaurant-card">
+                <img src="https://images.unsplash.com/photo-1525610553991-2bede1a236e2?auto=format&fit=crop&w=500&q=80" alt="Kariyafood">
+                <div class="card-body">
+                    <h3>Kariyafood</h3>
+                    <p class="quartier"><i class="fa-solid fa-location-dot"></i> Faladié</p>
+                    <p class="description">Fast-food rapide, snacks savoureux et menus étudiants.</p>
+                    <a href="#reservation" class="btn-primary" onclick="choisirRestaurant('Kariyafood')">Voir le menu & Réserver</a>
+                </div>
+            </div>
+
+            <div class="restaurant-card">
+                <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=500&q=80" alt="Wafood">
+                <div class="card-body">
+                    <h3>Wafood</h3>
+                    <p class="quartier"><i class="fa-solid fa-location-dot"></i> Bacodjicoroni ACI</p>
+                    <p class="description">Street food moderne et spécialités africaines revisitées.</p>
+                    <a href="#reservation" class="btn-primary" onclick="choisirRestaurant('Wafood')">Voir le menu & Réserver</a>
+                </div>
+            </div>
+
+            <div class="restaurant-card">
+                <img src="https://images.unsplash.com/photo-1543353071-873f17a7a088?auto=format&fit=crop&w=500&q=80" alt="Twane">
+                <div class="card-body">
+                    <h3>Twane</h3>
+                    <p class="quartier"><i class="fa-solid fa-location-dot"></i> Magnambougou</p>
+                    <p class="description">Restaurant convivial proposant des plats copieux.</p>
+                    <a href="#reservation" class="btn-primary" onclick="choisirRestaurant('Twane')">Voir le menu & Réserver</a>
+                </div>
+            </div>
+
+            <div class="restaurant-card">
+                <img src="https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=500&q=80" alt="Arbab Chicken">
+                <div class="card-body">
+                    <h3>Arbab Chicken</h3>
+                    <p class="quartier"><i class="fa-solid fa-location-dot"></i> Hamdallaye</p>
+                    <p class="description">Poulet frit croustillant, burgers et accompagnements.</p>
+                    <a href="#reservation" class="btn-primary" onclick="choisirRestaurant('Arbab Chicken')">Voir le menu & Réserver</a>
+                </div>
+            </div>
+
+            <div class="restaurant-card">
+                <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=500&q=80" alt="Le Loft">
+                <div class="card-body">
+                    <h3>Le Loft</h3>
+                    <p class="quartier"><i class="fa-solid fa-location-dot"></i> ACI 2000</p>
+                    <p class="description">Cuisine internationale et cadre chic et chaleureux.</p>
+                    <a href="#reservation" class="btn-primary" onclick="choisirRestaurant('Le Loft')">Voir le menu & Réserver</a>
+                </div>
+            </div>
+
+            <div class="restaurant-card">
+                <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=500&q=80" alt="Taxi Brousse">
+                <div class="card-body">
+                    <h3>Taxi Brousse</h3>
+                    <p class="quartier"><i class="fa-solid fa-location-dot"></i> Badalabougou</p>
+                    <p class="description">Ambiance conviviale, grillades et plats locaux.</p>
+                    <a href="#reservation" class="btn-primary" onclick="choisirRestaurant('Taxi Brousse')">Voir le menu & Réserver</a>
+                </div>
+            </div>
+
+            <div class="restaurant-card">
+                <img src="https://images.unsplash.com/photo-1537047902294-62a40c20a6ae?auto=format&fit=crop&w=500&q=80" alt="San Toro">
+                <div class="card-body">
+                    <h3>San Toro</h3>
+                    <p class="quartier"><i class="fa-solid fa-location-dot"></i> Hippodrôme</p>
+                    <p class="description">Spécialités traditionnelles maliennes dans un décor authentique.</p>
+                    <a href="#reservation" class="btn-primary" onclick="choisirRestaurant('San Toro')">Voir le menu & Réserver</a>
+                </div>
+            </div>
+
+            <div class="restaurant-card">
+                <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=500&q=80" alt="Azalaï Salam">
+                <div class="card-body">
+                    <h3>Azalaï Salam</h3>
+                    <p class="quartier"><i class="fa-solid fa-location-dot"></i> Centre-ville</p>
+                    <p class="description">Gastronomie haut de gamme et service d'exception.</p>
+                    <a href="#reservation" class="btn-primary" onclick="choisirRestaurant('Azalaï Salam')">Voir le menu & Réserver</a>
+                </div>
+            </div>
+
+            <div class="restaurant-card">
+                <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=500&q=80" alt="La Pergola">
+                <div class="card-body">
+                    <h3>La Pergola</h3>
+                    <p class="quartier"><i class="fa-solid fa-location-dot"></i> Badalabougou</p>
+                    <p class="description">Pizzas au feu de bois, cadre verdoyant au bord du fleuve.</p>
+                    <a href="#reservation" class="btn-primary" onclick="choisirRestaurant('La Pergola')">Voir le menu & Réserver</a>
+                </div>
+            </div>
+
+            <div class="restaurant-card">
+                <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=500&q=80" alt="Radisson Blu">
+                <div class="card-body">
+                    <h3>Radisson Blu</h3>
+                    <p class="quartier"><i class="fa-solid fa-location-dot"></i> ACI 2000</p>
+                    <p class="description">Buffets variés, plats européens et africains raffinés.</p>
+                    <a href="#reservation" class="btn-primary" onclick="choisirRestaurant('Radisson Blu')">Voir le menu & Réserver</a>
+                </div>
+            </div>
+
+            <div class="restaurant-card">
+                <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=500&q=80" alt="Le Shinzen">
+                <div class="card-body">
+                    <h3>Le Shinzen</h3>
+                    <p class="quartier"><i class="fa-solid fa-location-dot"></i> ACI 2000</p>
+                    <p class="description">Spécialités asiatiques, sushis et nouilles sautées.</p>
+                    <a href="#reservation" class="btn-primary" onclick="choisirRestaurant('Le Shinzen')">Voir le menu & Réserver</a>
+                </div>
+            </div>
+
+            <div class="restaurant-card">
+                <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=500&q=80" alt="Chez Fatou">
+                <div class="card-body">
+                    <h3>Chez Fatou</h3>
+                    <p class="quartier"><i class="fa-solid fa-location-dot"></i> Djicoroni Para</p>
+                    <p class="description">Le vrai Tô malien et sauces locales mijotées à l'ancienne.</p>
+                    <a href="#reservation" class="btn-primary" onclick="choisirRestaurant('Chez Fatou')">Voir le menu & Réserver</a>
+                </div>
+            </div>
+
+            <div class="restaurant-card">
+                <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=500&q=80" alt="Le Piment Rouge">
+                <div class="card-body">
+                    <h3>Le Piment Rouge</h3>
+                    <p class="quartier"><i class="fa-solid fa-location-dot"></i> Hippodrôme</p>
+                    <p class="description">Cuisine épicée, grillades et ambiance nocturne.</p>
+                    <a href="#reservation" class="btn-primary" onclick="choisirRestaurant('Le Piment Rouge')">Voir le menu & Réserver</a>
+                </div>
+            </div>
+
+            <div class="restaurant-card">
+                <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=500&q=80" alt="L'Oasis">
+                <div class="card-body">
+                    <h3>L'Oasis</h3>
+                    <p class="quartier"><i class="fa-solid fa-location-dot"></i> Badalabougou</p>
+                    <p class="description">Cadre paisible, salades composées et jus de fruits frais.</p>
+                    <a href="#reservation" class="btn-primary" onclick="choisirRestaurant('L\'Oasis')">Voir le menu & Réserver</a>
+                </div>
+            </div>
+
+            <div class="restaurant-card">
+                <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=500&q=80" alt="Le Mogho">
+                <div class="card-body">
+                    <h3>Le Mogho</h3>
+                    <p class="quartier"><i class="fa-solid fa-location-dot"></i> Faladié</p>
+                    <p class="description">Plats familiaux, riz au gras et poulet braisé.</p>
+                    <a href="#reservation" class="btn-primary" onclick="choisirRestaurant('Le Mogho')">Voir le menu & Réserver</a>
+                </div>
+            </div>
+
+            <div class="restaurant-card">
+                <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=500&q=80" alt="La Cascade">
+                <div class="card-body">
+                    <h3>La Cascade</h3>
+                    <p class="quartier"><i class="fa-solid fa-location-dot"></i> Koulouba</p>
+                    <p class="description">Cadre verdoyant et rafraîchissant en hauteur.</p>
+                    <a href="#reservation" class="btn-primary" onclick="choisirRestaurant('La Cascade')">Voir le menu & Réserver</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Section Réservation & Menu Dynamique -->
+    <section id="reservation" class="reservation-section">
+        <div class="container">
+            <h2>Réservation & Menu</h2>
+            <p class="subtitle-resto">Restaurant sélectionné : <strong id="nomRestoSelectionne">Nice Cream</strong></p>
+            <div class="res-grid">
+                
+                <div class="menu-box">
+                    <h3><i class="fa-solid fa-book-open"></i> Menu Actuel</h3>
+                    <ul class="menu-list" id="menuListContainer">
+                        <li><span>Coupe Glacée Gourmande</span> <strong>2 500 FCFA</strong></li>
+                        <li><span>Gaufre au chocolat</span> <strong>2 000 FCFA</strong></li>
+                        <li><span>Crêpe Nutella banane</span> <strong>2 500 FCFA</strong></li>
+                        <li><span>Jus de Bissap frais (1L)</span> <strong>1 500 FCFA</strong></li>
+                    </ul>
+                    <p class="note">*(Indique tes choix dans le formulaire de droite si tu souhaites commander à l'avance)*</p>
+                </div>
+
+                <form class="form-box">
+                    <h3><i class="fa-solid fa-calendar-check"></i> Réserver votre place</h3>
+                    <div class="form-group">
+                        <label>Nom complet</label>
+                        <input type="text" placeholder="Votre nom" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Téléphone</label>
+                        <input type="tel" placeholder="+223 XX XX XX XX" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Restaurant choisi</label>
+                        <input type="text" id="inputRestoTarget" value="Nice Cream" readonly style="background: #eef2f5;">
+                    </div>
+                    <div class="form-group">
+                        <label>Nombre de places</label>
+                        <input type="number" min="1" value="2" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Plats choisis à l'avance (Facultatif)</label>
+                        <textarea placeholder="Ex: 2 Gaufres au chocolat, 1 Jus de Bissap..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Valider la réservation</button>
+                </form>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Espace Administrateur -->
+    <section id="admin-space" class="admin-section">
+        <div class="container">
+            <h2><i class="fa-solid fa-user-shield"></i> Espace Administrateur - Gestion Restaurant</h2>
+            <p class="admin-desc">Gérez vos réservations, modifiez les états des commandes et mettez à jour votre menu et vos prix en temps réel.</p>
+            
+            <div class="admin-grid">
+                <div class="admin-card">
+                    <h3><i class="fa-solid fa-clipboard-list"></i> Réservations Clients (Dernières)</h3>
+                    <div class="admin-table-wrapper">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Client</th>
+                                    <th>Resto / Places</th>
+                                    <th>Action Réservation</th>
+                                    <th>État Commande Plats</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Haoua Koné<br><small>+223 70 00 00 00</small></td>
+                                    <td>Nice Cream (2 pl)</td>
+                                    <td>
+                                        <button class="btn-action accept">Accepter</button>
+                                        <button class="btn-action reject">Refuser</button>
+                                    </td>
+                                    <td>
+                                        <select class="status-select">
+                                            <option>En attente</option>
+                                            <option>Prise en charge</option>
+                                            <option selected>Prêt</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="admin-card">
+                    <h3><i class="fa-solid fa-utensils"></i> Gestion du Menu & Prix</h3>
+                    <div class="add-item-form">
+                        <input type="text" placeholder="Nom du plat" id="newPlatName">
+                        <input type="text" placeholder="Prix" id="newPlatPrice">
+                        <button type="button" class="btn-submit" style="padding: 8px;">Ajouter un plat</button>
+                    </div>
+                    <ul class="admin-menu-list">
+                        <li>
+                            <span>Coupe Glacée Gourmande - <strong>2 500 FCFA</strong></span>
+                            <div>
+                                <button class="btn-small-edit">Modifier prix</button>
+                                <button class="btn-small-del">Retirer</button>
+                            </div>
+                        </li>
+                        <li>
+                            <span>Gaufre au chocolat - <strong>2 000 FCFA</strong></span>
+                            <div>
+                                <button class="btn-small-edit">Modifier prix</button>
+                                <button class="btn-small-del">Retirer</button>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Itinéraire Google Maps -->
+    <section class="map-section">
+        <div class="container">
+            <h2>Itinéraire vers le restaurant</h2>
+            <p>Trouvez facilement votre chemin depuis votre position actuelle grâce à Google Maps.</p>
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d124398.39801115858!2d-8.035773199999999!3d12.6392316!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xe51e233d45bc803%3A0xe96c449c28ea0cb5!2sBamako%2C%20Mali!5e0!3m2!1sfr!2sfr!4v1680000000000!5m2!1sfr!2sfr" 
+                    width="100%" 
+                    height="400" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pied de page -->
+    <footer>
+        <p>&copy; 2026 BamaTable - Tous droits réservés.</p>
+    </footer>
+
+    <script>
+        function choisirRestaurant(nom) {
+            document.getElementById('nomRestoSelectionne').innerText = nom;
+            document.getElementById('inputRestoTarget').value = nom;
+            document.getElementById('notifRestoName').innerText = nom;
+        }
+    </script>
+
+</body>
+</html>
